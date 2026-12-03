@@ -1111,7 +1111,7 @@
         <div class="slider-group">
           <div class="slider-row">
             <label for="zoomRange">Tālummaiņa</label>
-            <input type="range" id="zoomRange" min="25" max="260" value="100">
+            <input type="range" id="zoomRange" min="10" max="260" value="100">
             <span class="slider-val" id="zoomVal">100%</span>
           </div>
           <div class="slider-row">
@@ -2153,7 +2153,7 @@
 
     function getPhotoTransformStyle(item) {
       const rawZoom = Number(item.zoom);
-      const clampedZoom = Number.isFinite(rawZoom) ? Math.max(25, Math.min(260, rawZoom)) : 100;
+      const clampedZoom = Number.isFinite(rawZoom) ? Math.max(10, Math.min(260, rawZoom)) : 100;
       const scale = clampedZoom / 100;
       const x = item.posX || 0;
       const y = item.posY || 0;
@@ -2336,7 +2336,7 @@
     function syncEditorInputs() {
       const target = getActiveTargetObject();
       const zoomVal = Number.isFinite(Number(target.zoom))
-        ? Math.max(25, Math.min(260, Number(target.zoom)))
+        ? Math.max(10, Math.min(260, Number(target.zoom)))
         : 100;
 
       document.getElementById("photoPanelTitle").textContent =
@@ -2462,8 +2462,10 @@
       let isSingleTouchPanning = false;
       let isTwoFingerMode = false;
       let movedBeyondThreshold = false;
+      let suppressNextClickAfterDrag = false;
       let justTriggeredFromTouch = false;
       let touchTapGuardTimer = null;
+      let dragClickGuardTimer = null;
 
       let startClientX = 0;
       let startClientY = 0;
@@ -2508,6 +2510,19 @@
         }, 450);
       }
 
+      function armDragClickSuppression() {
+        suppressNextClickAfterDrag = true;
+        clearTimeout(dragClickGuardTimer);
+        dragClickGuardTimer = setTimeout(() => {
+          suppressNextClickAfterDrag = false;
+        }, 400);
+      }
+
+      function clearDragClickSuppression() {
+        suppressNextClickAfterDrag = false;
+        clearTimeout(dragClickGuardTimer);
+      }
+
       function beginSingleFinger(clientX, clientY, fromTouch) {
         const target = getActiveTargetObject();
         startClientX = clientX;
@@ -2533,7 +2548,7 @@
           initialPinchDist = getTouchDistance(touches[0], touches[1]);
           const baseZoom = Number(target.zoom);
           initialPinchZoom = Number.isFinite(baseZoom)
-            ? Math.max(25, Math.min(260, baseZoom))
+            ? Math.max(10, Math.min(260, baseZoom))
             : 100;
           lastTwoFingerMidY = getTouchMidpointY(touches[0], touches[1]);
         }
@@ -2541,6 +2556,7 @@
 
       function handleMouseDown(e) {
         if (e.button !== 0 || justTriggeredFromTouch) return;
+        clearDragClickSuppression();
         beginSingleFinger(e.clientX, e.clientY, false);
       }
 
@@ -2568,6 +2584,7 @@
         isMouseDragging = false;
         movedBeyondThreshold = false;
         if (wasDrag) {
+          armDragClickSuppression();
           scheduleSave();
         }
       }
@@ -2605,7 +2622,7 @@
           if (target.photo && initialPinchDist && initialPinchDist > 4) {
             const currentDist = getTouchDistance(t0, t1);
             const ratio = currentDist / initialPinchDist;
-            const nextZoom = Math.max(25, Math.min(260, Math.round(initialPinchZoom * ratio)));
+            const nextZoom = Math.max(10, Math.min(260, Math.round(initialPinchZoom * ratio)));
             if (nextZoom !== target.zoom) {
               target.zoom = nextZoom;
               syncPhotoDomAndSliders(target, true);
@@ -2699,6 +2716,10 @@
       }
 
       function handleClick(e) {
+        if (suppressNextClickAfterDrag) {
+          clearDragClickSuppression();
+          return;
+        }
         if (justTriggeredFromTouch) {
           return;
         }
@@ -2758,6 +2779,7 @@
 
       return () => {
         clearTimeout(touchTapGuardTimer);
+        clearDragClickSuppression();
         stage.removeEventListener("mousedown", handleMouseDown);
         window.removeEventListener("mousemove", handleWindowMouseMove);
         window.removeEventListener("mouseup", handleWindowMouseUp);
@@ -2843,7 +2865,7 @@
 
       document.getElementById("zoomRange").addEventListener("input", (e) => {
         const target = getActiveTargetObject();
-        target.zoom = Math.max(25, Math.min(260, Number(e.target.value)));
+        target.zoom = Math.max(10, Math.min(260, Number(e.target.value)));
         document.getElementById("zoomVal").textContent = `${target.zoom}%`;
         const img = document.querySelector("#activeSheetMount .draggable-photo");
         if (img) img.style.cssText = getPhotoTransformStyle(target);
