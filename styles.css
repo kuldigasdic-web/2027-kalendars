@@ -1,0 +1,1017 @@
+:root {
+  /* Kuldīgas iedvesmotā siltā krāsu palete */
+  --terracotta: #9E3B2B;
+  --terracotta-dark: #7C2B1E;
+  --terracotta-soft: #F6EAE6;
+  --cream-bg: #FAF7F2;
+  --cream-card: #F2ECE1;
+  --cream-border: #E2D8C8;
+  --sage: #4A6B5D;
+  --sage-soft: #E9EFEA;
+  --ochre: #C8963E;
+  --ochre-soft: #F9F2E2;
+  --ink: #1F2421;
+  --ink-muted: #5C635E;
+  --paper: #FFFFFF;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream-bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= RĪKA AUGŠĒJĀ JOSLA ================= */
+.app-header {
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--cream-border);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(31, 36, 33, 0.04);
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tool-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 28px;
+  background-color: var(--cream-border);
+}
+
+.tool-title-wrap h1 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  line-height: 1.1;
+}
+
+.tool-title-wrap p {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.save-badge {
+  font-size: 0.75rem;
+  color: var(--sage);
+  background: var(--sage-soft);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--cream-card);
+  border-color: #CFC2AE;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: #FFFFFF;
+  border-color: var(--terracotta);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+}
+
+/* ================= LAPU NAVIGĀCIJA (VĀKS + 12 MĒNEŠI) ================= */
+.month-nav {
+  background: var(--cream-card);
+  border-bottom: 1px solid var(--cream-border);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.nav-pill {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-pill:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+}
+
+.nav-pill.active {
+  background: var(--terracotta);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(158, 59, 43, 0.25);
+}
+
+.nav-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.nav-pill.active .dot {
+  background: #F4D58D;
+}
+
+/* ================= GALVENĀ DARBA TELPA ================= */
+.workspace {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  flex: 1;
+  min-height: calc(100vh - 108px);
+}
+
+/* KREISĀ REDIĢĒŠANAS JOSLA */
+.editor-sidebar {
+  background: var(--paper);
+  border-right: 1px solid var(--cream-border);
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-card {
+  background: var(--cream-bg);
+  border: 1px solid var(--cream-border);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.panel-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ATTĒLU AUGŠUPIELĀDES ZONA */
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px dashed #C7B9A5;
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 18px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.drag-over {
+  border-color: var(--terracotta);
+  background: var(--terracotta-soft);
+}
+
+.upload-dropzone strong {
+  font-size: 0.85rem;
+  color: var(--terracotta);
+  margin-bottom: 3px;
+}
+
+.upload-dropzone span {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.visually-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.slider-group {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 42px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.slider-row input[type="range"] {
+  accent-color: var(--terracotta);
+  cursor: pointer;
+}
+
+.slider-val {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.photo-btn-row .btn {
+  flex: 1;
+  justify-content: center;
+  font-size: 0.75rem;
+  padding: 6px 10px;
+}
+
+/* FORMAS LAUKI */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.form-field:last-child {
+  margin-bottom: 0;
+}
+
+.form-field label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--cream-border);
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+}
+
+.form-field input[type="color"] {
+  padding: 3px 6px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.color-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-picker-row input[type="color"] {
+  flex: 1;
+}
+
+.color-hex-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 62px;
+  text-align: right;
+}
+
+.btn-reset-colors {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  padding: 6px 10px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 2px rgba(158, 59, 43, 0.12);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* LABĀ PRIEKŠSKATĪJUMA ZONA */
+.preview-stage {
+  background: #E7DFD3;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+  gap: 14px;
+}
+
+.preview-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.82);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--cream-border);
+}
+
+/* ================= A4 LAPAS DIZAINS (210mm x 297mm) ================= */
+.a4-sheet {
+  --cal-accent: #9E3B2B;
+  --cal-body: #1F2421;
+  --cal-bg: #FFFFFF;
+  --cal-cover-bg: #FAF7F2;
+
+  width: 210mm;
+  height: 297mm;
+  background: var(--cal-bg);
+  box-shadow: 0 18px 45px rgba(31, 36, 33, 0.18);
+  position: relative;
+  overflow: hidden;
+  display: block;
+  color: var(--cal-body);
+  flex-shrink: 0;
+}
+
+/* ---------- 1. LAPA: VĀKS (FRONTPAGE) ---------- */
+.cover-page {
+  height: 297mm;
+  width: 210mm;
+  background: var(--cal-cover-bg);
+  color: var(--cal-body);
+  padding: 14mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.cover-border-inner {
+  border: 1.5px solid var(--cal-accent);
+  height: 100%;
+  width: 100%;
+  padding: 12mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background: var(--cal-cover-bg);
+}
+
+.cover-top-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--cal-accent) 25%, var(--cal-cover-bg));
+  padding-bottom: 8px;
+  font-size: 9.5pt;
+  letter-spacing: 0.14em;
+  color: var(--cal-accent);
+  font-weight: 700;
+}
+
+.cover-title-block {
+  text-align: center;
+  margin: 8mm 0 6mm;
+}
+
+.cover-year-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #FFFFFF;
+  background: var(--cal-accent);
+  padding: 4px 16px;
+  border-radius: 999px;
+  margin-bottom: 5mm;
+}
+
+.cover-main-title {
+  font-family: var(--font-serif);
+  font-size: 38pt;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--cal-accent);
+  margin-bottom: 3mm;
+}
+
+.cover-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15pt;
+  color: var(--cal-body);
+}
+
+.cover-photo-frame {
+  width: 100%;
+  height: 138mm;
+  background: color-mix(in srgb, var(--cal-accent) 7%, var(--cal-cover-bg));
+  border: 1px solid color-mix(in srgb, var(--cal-accent) 30%, var(--cal-cover-bg));
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  margin: 4mm 0;
+}
+
+.cover-photo-frame.has-photo {
+  cursor: grab;
+  touch-action: none;
+}
+
+.cover-photo-frame.has-photo:active {
+  cursor: grabbing;
+}
+
+.cover-footer-block {
+  text-align: center;
+  border-top: 1px solid color-mix(in srgb, var(--cal-accent) 25%, var(--cal-cover-bg));
+  padding-top: 5mm;
+}
+
+.cover-dedication {
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  font-style: italic;
+  color: var(--cal-body);
+  margin-bottom: 2mm;
+}
+
+.cover-edition-note {
+  font-size: 8pt;
+  letter-spacing: 0.15em;
+  color: var(--cal-accent);
+  font-weight: 700;
+}
+
+/* Vāka variācijas */
+.cover-layout-hero .cover-border-inner {
+  padding: 0;
+  border: none;
+}
+.cover-layout-hero .cover-top-meta {
+  padding: 10mm 12mm 6px;
+}
+.cover-layout-hero .cover-photo-frame {
+  height: 162mm;
+  margin: 0;
+  border-left: none;
+  border-right: none;
+}
+.cover-layout-hero .cover-title-block {
+  padding: 6mm 12mm 2mm;
+  margin: 0;
+}
+.cover-layout-hero .cover-footer-block {
+  padding: 4mm 12mm 8mm;
+}
+
+/* ---------- MĒNEŠA LAPA (2.–13. LAPA) ---------- */
+.month-sheet-inner {
+  --top-band-h: 128mm;
+  --media-box-h: 122mm;
+  --cal-band-h: 148mm;
+  --days-grid-h: 118mm;
+  --recipe-list-fs: 7.6pt;
+  --recipe-list-lh: 1.3;
+  --recipe-steps-fs: 7.5pt;
+  --recipe-steps-lh: 1.34;
+  --recipe-gap-mb: 2.5mm;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 210mm;
+  height: 297mm;
+  padding: 10mm 11mm 9mm;
+  background: var(--cal-bg);
+  color: var(--cal-body);
+}
+
+.month-sheet-inner.dynamic-recipe-expanded {
+  --recipe-list-fs: 6.9pt;
+  --recipe-list-lh: 1.22;
+  --recipe-steps-fs: 6.8pt;
+  --recipe-steps-lh: 1.24;
+  --recipe-gap-mb: 1.6mm;
+}
+
+/* Augšējā daļa: Foto + Recepte */
+.top-editorial-band {
+  height: var(--top-band-h);
+  min-height: 128mm;
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 7mm;
+  padding-bottom: 4mm;
+  border-bottom: 1.5px solid var(--cal-accent);
+  flex-shrink: 0;
+}
+
+/* Rāmis ar overflow: hidden — paslēpj ārpus rāmja esošo attēla daļu, neapgriežot pašu attēlu */
+.photo-stage-box {
+  position: relative;
+  width: 100%;
+  height: var(--media-box-h);
+  min-height: 112mm;
+  background: color-mix(in srgb, var(--cal-accent) 6%, var(--cal-bg));
+  border: 1px solid color-mix(in srgb, var(--cal-accent) 28%, var(--cal-bg));
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.photo-stage-box.has-photo {
+  cursor: grab;
+  touch-action: none;
+}
+
+.photo-stage-box.has-photo:active {
+  cursor: grabbing;
+}
+
+/* Pilns attēls saglabā savu dabisko malu attiecību un netiek izgriezts */
+.draggable-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.photo-empty-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  color: var(--cal-body);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cal-bg),
+    var(--cal-bg) 10px,
+    color-mix(in srgb, var(--cal-accent) 7%, var(--cal-bg)) 10px,
+    color-mix(in srgb, var(--cal-accent) 7%, var(--cal-bg)) 20px
+  );
+}
+
+.photo-empty-placeholder span {
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  font-style: italic;
+  color: var(--cal-accent);
+  margin-bottom: 4px;
+}
+
+.photo-empty-placeholder small {
+  font-size: 7.5pt;
+  color: var(--cal-body);
+  opacity: 0.8;
+}
+
+/* Receptes bloks */
+.recipe-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: var(--media-box-h);
+  min-height: 122mm;
+  overflow: hidden;
+}
+
+.recipe-kicker {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cal-accent);
+  margin-bottom: 1.2mm;
+}
+
+.recipe-heading {
+  font-family: var(--font-serif);
+  font-size: 17.5pt;
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--cal-accent);
+  margin-bottom: 1.8mm;
+}
+
+.month-sheet-inner.dynamic-recipe-expanded .recipe-heading {
+  font-size: 15.5pt;
+}
+
+.recipe-meta-bar {
+  display: flex;
+  gap: 10px;
+  font-size: 7.3pt;
+  font-weight: 600;
+  color: var(--cal-accent);
+  background: color-mix(in srgb, var(--cal-accent) 11%, var(--cal-bg));
+  border: 1px solid color-mix(in srgb, var(--cal-accent) 25%, var(--cal-bg));
+  padding: 2.5px 8px;
+  border-radius: 4px;
+  margin-bottom: var(--recipe-gap-mb);
+}
+
+.recipe-section-label {
+  font-size: 7pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cal-accent);
+  margin-bottom: 0.8mm;
+}
+
+.recipe-ingredients-list {
+  list-style: none;
+  font-size: var(--recipe-list-fs);
+  line-height: var(--recipe-list-lh);
+  color: var(--cal-body);
+  margin-bottom: var(--recipe-gap-mb);
+}
+
+.recipe-ingredients-list li {
+  padding-left: 8px;
+  position: relative;
+  margin-bottom: 0.6px;
+}
+
+.recipe-ingredients-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--cal-accent);
+  font-weight: 700;
+}
+
+.recipe-steps-block {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.recipe-steps-text {
+  font-size: var(--recipe-steps-fs);
+  line-height: var(--recipe-steps-lh);
+  color: var(--cal-body);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+/* Apakšējā daļa: Kalendāra režģis */
+.calendar-band {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--cal-band-h);
+  min-height: 112mm;
+  padding-top: 3mm;
+  flex-shrink: 0;
+}
+
+.calendar-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 9mm;
+  margin-bottom: 1.5mm;
+  flex-shrink: 0;
+}
+
+.month-title-display {
+  font-family: var(--font-serif);
+  font-size: 23pt;
+  font-weight: 700;
+  color: var(--cal-accent);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.year-subtitle-display {
+  font-family: var(--font-sans);
+  font-size: 8.8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cal-accent);
+  text-transform: uppercase;
+}
+
+.weekdays-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 6mm;
+  flex-shrink: 0;
+  align-items: center;
+  background: color-mix(in srgb, var(--cal-accent) 10%, var(--cal-bg));
+  border-top: 1px solid color-mix(in srgb, var(--cal-accent) 35%, var(--cal-bg));
+  border-bottom: 1px solid color-mix(in srgb, var(--cal-accent) 35%, var(--cal-bg));
+  border-left: 1px solid color-mix(in srgb, var(--cal-accent) 35%, var(--cal-bg));
+  border-right: 1px solid color-mix(in srgb, var(--cal-accent) 35%, var(--cal-bg));
+}
+
+.weekday-cell {
+  text-align: center;
+  font-size: 7pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cal-body);
+}
+
+.weekday-cell.weekend {
+  color: var(--cal-accent);
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: var(--days-grid-h);
+  min-height: 86mm;
+  flex-shrink: 0;
+  border-left: 1px solid color-mix(in srgb, var(--cal-accent) 35%, var(--cal-bg));
+}
+
+.days-grid.rows-5 {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.days-grid.rows-6 {
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+
+.day-cell {
+  border-right: 1px solid color-mix(in srgb, var(--cal-accent) 35%, var(--cal-bg));
+  border-bottom: 1px solid color-mix(in srgb, var(--cal-accent) 35%, var(--cal-bg));
+  padding: 2.5px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--cal-bg);
+  overflow: hidden;
+}
+
+.day-cell.empty {
+  background: color-mix(in srgb, var(--cal-body) 4%, var(--cal-bg));
+}
+
+.day-cell.weekend {
+  background: color-mix(in srgb, var(--cal-accent) 3%, var(--cal-bg));
+}
+
+.day-cell.holiday {
+  background: color-mix(in srgb, var(--cal-accent) 13%, var(--cal-bg));
+}
+
+.day-top-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.day-num {
+  font-family: var(--font-serif);
+  font-size: 11.5pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cal-body);
+}
+
+.day-cell.weekend .day-num,
+.day-cell.holiday .day-num {
+  color: var(--cal-accent);
+}
+
+.holiday-tag {
+  font-size: 5.2pt;
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--cal-accent);
+  text-align: right;
+  max-width: 74%;
+}
+
+.namedays-text {
+  font-size: 5.6pt;
+  line-height: 1.12;
+  color: var(--cal-body);
+  opacity: 0.85;
+  margin-top: 1px;
+  word-break: break-word;
+}
+
+.day-cell.holiday .namedays-text {
+  color: var(--cal-body);
+  opacity: 0.95;
+}
+
+.calendar-footer-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 5.5mm;
+  flex-shrink: 0;
+  padding-top: 1mm;
+  font-size: 6.5pt;
+  color: var(--cal-body);
+  opacity: 0.85;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--cal-accent) 13%, var(--cal-bg));
+  border: 1px solid var(--cal-accent);
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Paziņojuma josla */
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+  z-index: 9999;
+  display: none;
+  max-width: 380px;
+  line-height: 1.4;
+}
+
+/* ================= DRUKAS REŽĪMS (A4 PORTRAIT, 13 LAPAS) ================= */
+#print-container {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .app-header,
+  .month-nav,
+  .workspace,
+  .toast-banner {
+    display: none !important;
+  }
+
+  #print-container {
+    display: block !important;
+    width: 210mm !important;
+  }
+
+  #print-container .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #print-container .a4-sheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
+@media screen and (max-width: 1120px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .editor-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--cream-border);
+  }
+  .a4-sheet {
+    transform: scale(0.75);
+    transform-origin: top center;
+    margin-bottom: -70mm;
+  }
+}
